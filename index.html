@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <i class="ti ti-radar"></i>
+        <span>NewsInt<em>el</em></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="feed">
+          <i class="ti ti-home"></i><span>Feed</span>
+        </button>
+        <button class="nav-item" data-tab="bookmarks">
+          <i class="ti ti-bookmark"></i><span>Bookmarks</span>
+          <span class="nav-badge" id="bm-badge" style="display:none"></span>
+        </button>
+        <button class="nav-item" data-tab="stats">
+          <i class="ti ti-chart-bar"></i><span>Stats</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <i class="ti ti-history"></i><span>History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-cats">
+        <div class="cats-label">CATEGORIES</div>
+        <button class="cat-item active" data-cat="all"><i class="ti ti-layout-grid"></i>အားလုံး</button>
+        <button class="cat-item" data-cat="world"><i class="ti ti-world"></i>နိုင်ငံတကာ</button>
+        <button class="cat-item" data-cat="military"><i class="ti ti-sword"></i>စစ်ရေး</button>
+        <button class="cat-item" data-cat="politics"><i class="ti ti-building-bank"></i>နိုင်ငံရေး</button>
+        <button class="cat-item" data-cat="weapons"><i class="ti ti-shield"></i>လက်နက်</button>
+        <button class="cat-item" data-cat="ai"><i class="ti ti-cpu"></i>AI & Tech</button>
+        <button class="cat-item" data-cat="science"><i class="ti ti-flask"></i>သိပ္ပံ</button>
+        <button class="cat-item" data-cat="sea"><i class="ti ti-map-pin"></i>SEA</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="api-meter">
+          <div class="api-meter-row">
+            <span class="api-meter-label"><i class="ti ti-database"></i> API</span>
+            <span class="api-meter-count" id="api-count">0 / 100</span>
+          </div>
+          <div class="api-bar">
+            <div class="api-bar-fill" id="api-fill"></div>
+          </div>
+        </div>
+        <div class="last-updated" id="last-updated">—</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="live-dot-wrap"><div class="live-dot"></div><span>LIVE</span></div>
+          <div class="date-txt" id="date-txt"></div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <i class="ti ti-search"></i>
+            <input type="text" id="search-in" placeholder="သတင်းရှာဖွေ..."/>
+          </div>
+          <button class="lang-btn" id="lang-btn" onclick="toggleLang()">
+            <i class="ti ti-language"></i><span id="lang-txt">EN</span>
+          </button>
+          <button class="refresh-btn" id="refresh-btn" onclick="loadNews()">
+            <i class="ti ti-refresh" id="refresh-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- PANELS -->
+      <div class="panels">
+
+        <!-- FEED -->
+        <div class="panel active" id="tab-feed">
+          <div class="feed-header">
+            <h2 id="feed-title">Latest News</h2>
+            <div class="feed-count" id="feed-count"></div>
+          </div>
+          <div id="feed-list">
+            <div class="loading-wrap">
+              <div class="loading-spinner"></div>
+              <p>သတင်းများ ဆွဲယူနေသည်...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOOKMARKS -->
+        <div class="panel" id="tab-bookmarks">
+          <div class="feed-header">
+            <h2>Bookmarks</h2>
+            <button class="small-btn" onclick="clearBookmarks()"><i class="ti ti-trash"></i> Clear all</button>
+          </div>
+          <div id="bm-list"></div>
+        </div>
+
+        <!-- STATS -->
+        <div class="panel" id="tab-stats">
+          <div class="feed-header"><h2>Statistics</h2></div>
+          <div id="stats-content"></div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="panel" id="tab-history">
+          <div class="feed-header">
+            <h2>Read History</h2>
+            <button class="small-btn" onclick="readHistory=[];renderHistory()"><i class="ti ti-trash"></i> Clear</button>
+          </div>
+          <div id="hist-list"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
